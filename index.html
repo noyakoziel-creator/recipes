@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>אתר המתכונים של נויה</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #fff0e6;
+    direction: rtl;
+}
+
+/* באנר עליון */
+.banner-top {
+    background-color: #ffb84d;
+    text-align: center;
+    padding: 15px;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+/* מבנה ראשי */
+.main {
+    display: flex;
+    height: calc(100vh - 120px);
+}
+
+/* סיידבר */
+.sidebar {
+    width: 220px;
+    background-color: #ffd9b3;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* תמונה */
+.sidebar img {
+    width: 180px;
+    border: 0;
+    display: block;
+    margin: 0;
+}
+
+/* כותרת */
+.sidebar h2 {
+    margin: 10px 0;
+}
+
+/* כפתורים */
+.sidebar button {
+    width: 100%;
+    margin: 6px 0;
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffb84d;
+    cursor: pointer;
+}
+
+.sidebar button:hover {
+    background-color: #ffa64d;
+}
+
+/* תוכן */
+.content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+header {
+    font-size: 32px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.recipe-title {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.recipe-image {
+    max-width: 350px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.nav-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.nav-buttons button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #ffb84d;
+    cursor: pointer;
+}
+
+/* פוטר */
+footer {
+    background-color: #ffb84d;
+    text-align: center;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- באנר עליון -->
+<div class="banner-top">
+    🍽️ אתר המתכונים של נויה 🍰
+</div>
+
+<!-- תוכן ראשי -->
+<div class="main">
+
+    <!-- סיידבר -->
+    <div class="sidebar">
+
+        <img src="טבחית.jpg" alt="טבחית">
+
+        <h2>קטגוריות</h2>
+
+        <button onclick="showCategory('קינוחים')">קינוחים</button>
+        <button onclick="showCategory('בשרי')">בשרי</button>
+        <button onclick="showCategory('חלבי')">חלבי</button>
+        <button onclick="showCategory('פרווה')">פרווה</button>
+        <button onclick="showCategory('סלטים')">סלטים</button>
+        <button onclick="showCategory('מרקים')">מרקים</button>
+    </div>
+
+    <!-- תוכן מרכזי -->
+    <div class="content">
+
+        <div id="recipe-container"></div>
+
+        <div class="nav-buttons">
+            <button onclick="prevRecipe()">⬅️ קודם</button>
+            <button onclick="nextRecipe()">הבא ➡️</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- פוטר -->
+<footer>
+    כל הזכויות שמורות לנויה © 2026
+</footer>
+
+<script src="recipes.js"></script>
+
+<script>
+let currentCategory = "קינוחים";
+let currentIndex = 0;
+
+function showCategory(category) {
+    currentCategory = category;
+    currentIndex = 0;
+    renderRecipe();
+}
+
+function renderRecipe() {
+    const recipe = recipes[currentCategory][currentIndex];
+
+    if (!recipe) {
+        document.getElementById("recipe-container").innerHTML =
+            "<p>אין מתכונים בקטגוריה הזו.</p>";
+        return;
+    }
+
+    let html = `
+        <article>
+            <h1 class="recipe-title">${recipe.title}</h1>
+            <img class="recipe-image" src="${recipe.mainImage}">
+
+            <section>
+                <h2>מצרכים</h2>
+                <ul>
+                    ${recipe.ingredients.map(i => `<li>${i}</li>`).join("")}
+                </ul>
+            </section>
+
+            <section>
+                <h2>שלבי הכנה</h2>
+                <ol>
+                    ${recipe.steps.map(s => `<li>${s}</li>`).join("")}
+                </ol>
+            </section>
+        </article>
+    `;
+
+    document.getElementById("recipe-container").innerHTML = html;
+}
+
+function nextRecipe() {
+    if (currentIndex < recipes[currentCategory].length - 1) {
+        currentIndex++;
+        renderRecipe();
+    }
+}
+
+function prevRecipe() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderRecipe();
+    }
+}
+
+renderRecipe();
+</script>
+
+</body>
+</html>
